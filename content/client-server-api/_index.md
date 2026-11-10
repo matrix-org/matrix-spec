@@ -3437,8 +3437,22 @@ events.
 
 ### Syncing
 
-To read events, the intended flow of operation is for clients to first
-call the [`/sync`](/client-server-api/#get_matrixclientv3sync) API without a `since` parameter. This returns the
+To read events in a stream, clients "sync" with the server to get updates. There
+are two mechanisms for this to happen via: legacy sync and sliding sync. Both
+use long-polling to hold requests open until there's updates to be shared, but
+return vastly different data structures.
+
+Legacy sync often includes a lot more data than the client needs to operate, and
+is slower to calculate as a result. Sliding sync allows the client to instead
+specify precisely what information is valuable to return, and only returns that.
+Sliding sync can additionally support multiple connections from a single client,
+enabling that client to map UI elements or functions to sync requests (if 
+desired) - legacy sync cannot do this.
+
+#### Legacy sync
+
+Clients first call the [`/sync`](/client-server-api/#get_matrixclientv3sync) API 
+without a `since` parameter. This returns the
 most recent message events for each room, as well as the state of the
 room at the start of the returned timeline. The response also includes a
 `next_batch` field, which should be used as the value of the `since`
@@ -3558,6 +3572,10 @@ correctly calculate the display name for M0.
 {{% http-api spec="client-server" api="sync" %}}
 
 {{% http-api spec="client-server" api="old_sync" %}}
+
+#### Sliding sync
+
+TODO
 
 ### Getting events for a room
 
