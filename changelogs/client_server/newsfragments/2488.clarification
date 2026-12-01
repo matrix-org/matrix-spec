@@ -1,0 +1,1 @@
+Clarify that it is not specified whether homeservers validate a request before identifying it as a retransmission by its transaction ID.

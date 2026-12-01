@@ -320,13 +320,24 @@ of the current timestamp and a monotonically increasing integer.
 
 The homeserver should identify a request as a retransmission if the
 transaction ID is the same as a previous request, and the path of the
-HTTP request is the same.
+HTTP request is the same. Homeservers are not required to compare any other
+part of the request, such as the request body, with that of the previous
+request.
 
 Where a retransmission has been identified, the homeserver should return
 the same HTTP response code and content as the original request.
 For example, [`PUT /_matrix/client/v3/rooms/{roomId}/send/{eventType}/{txnId}`](#put_matrixclientv3roomsroomidsendeventtypetxnid)
 would return a `200 OK` with the `event_id` of the original request in
 the response body.
+
+Clients should not re-use a transaction ID to send a different request. If a
+client does so, for example by sending a different request body with the same
+transaction ID and path, it is not specified whether the homeserver validates
+the new request before identifying it as a retransmission. The homeserver
+might therefore either return the response to the original request without
+considering the new request, or reject the new request with an error such as
+`M_NOT_JSON` or `M_BAD_JSON` if it is invalid. Clients cannot rely on either
+behaviour.
 
 The scope of a transaction ID is for a single [device](../index.html#devices),
 and a single HTTP endpoint. In other words: a single device could use the same
