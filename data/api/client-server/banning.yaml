@@ -23,6 +23,8 @@ paths:
         Ban a user in the room. If the user is currently in the room, also kick them.
 
         When a user is banned from a room, they may not join it or be invited to it until they are unbanned.
+        Like with other membership changes, a user can directly adjust
+        the target member's state by making a request to `/rooms/<room id>/state/m.room.member/<user id>`.
 
         The caller must have the required power level in order to perform this operation.
       operationId: ban
@@ -93,6 +95,8 @@ paths:
       description: |-
         Unban a user from the room. This allows them to be invited to the room,
         and join if they would otherwise be allowed to join according to its join rules.
+        Like with other membership changes, a user can directly adjust
+        the target member's state by making a request to `/rooms/<room id>/state/m.room.member/<user id>`.
 
         The caller must have the required power level in order to perform this operation.
       operationId: unban
