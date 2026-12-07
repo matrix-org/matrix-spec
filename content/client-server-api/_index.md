@@ -4228,9 +4228,10 @@ target member's state, by making a request to
 }
 ```
 
-A user must be explicitly unbanned with a request to
-[`/rooms/<room_id>/unban`](/client-server-api/#post_matrixclientv3roomsroomidunban) before they can re-join the room or be
-re-invited.
+A user must be explicitly unbanned before they can re-join the room or be re-invited,
+either with a request to
+[`/rooms/<room_id>/unban`](/client-server-api/#post_matrixclientv3roomsroomidunban) 
+or by setting the membership state directly.
 
 {{% http-api spec="client-server" api="banning" %}}
 
