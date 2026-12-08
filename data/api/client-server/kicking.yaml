@@ -26,7 +26,8 @@ paths:
 
         Kicking a user adjusts the target member's membership state to be `leave` with an
         optional `reason`. Like with other membership changes, a user can directly adjust
-        the target member's state by making a request to `/rooms/<room id>/state/m.room.member/<user id>`.
+        the target member's state by making a request to
+        [`/rooms/<room id>/state/m.room.member/<user id>`](/client-server-api/#put_matrixclientv3roomsroomidstateeventtypestatekey).
       operationId: kick
       security:
         - accessTokenBearer: []
