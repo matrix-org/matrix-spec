@@ -107,13 +107,15 @@ properties:
               MUST follow the [Common Namespaced Identifier Grammar](/appendices#common-namespaced-identifier-grammar)
               but without the namespacing requirement.
 
-              MUST be one of the following:
+              This specification defines the following generic codes:
 
               * `leave`: The member left intentionally (e.g. by hanging up a call).
               * `delayed_leave`: The member left through a scheduled delayed
                 leave event.
               * `slot_closed`: The member left because the slot was closed
                 midway through the session.
+
+              MatrixRTC applications and transports may define additional codes.
           reason:
             type: string
             description: Optional human-readable explanation of the leave reason.
