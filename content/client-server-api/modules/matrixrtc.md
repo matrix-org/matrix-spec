@@ -163,7 +163,7 @@ event, clients MUST constantly react to and respect the latest room state. To av
 unexpectedly re-joining a slot when it is reopened, clients SHOULD leave the slot
 by sending an explicit [`m.rtc.member`](#mrtcmember) event with `member.membership`
 set to `leave` when the slot is closed. Clients MAY apply a suitable delay between
-the slot being closed and sending the leaving event.
+the slot being closed and sending the leave event.
 
 Since the resolved join state of an [`m.rtc.member`](#mrtcmember) event is also
 constrained by its stickiness, clients need to send a new [`m.rtc.member`](#mrtcmember)
