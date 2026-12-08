@@ -26,5 +26,9 @@
       ]
     },
     "sticky_key": "zG2hvcAFcqAxrjXBwASV"
+  },
+  "unsigned": {
+    "age": 1234,
+    "sticky_duration_remaining_ms": 258170
   }
 }
