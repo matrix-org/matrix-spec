@@ -113,7 +113,7 @@ properties:
               * `delayed_leave`: The member left through a scheduled delayed
                 leave event.
               * `slot_closed`: The member left because the slot was closed
-                midway through the session.
+                while the member was joined.
 
               MatrixRTC applications and transports may define additional codes.
           reason:
