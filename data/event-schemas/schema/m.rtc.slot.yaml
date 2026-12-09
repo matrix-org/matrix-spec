@@ -50,12 +50,12 @@ properties:
         properties:
           type:
             type: string
-            enum:
-              - m.per_member
             description: |-
               The globally unique identifier of the encryption mechanism.
 
               MUST follow the [Common Namespaced Identifier Grammar](/appendices#common-namespaced-identifier-grammar).
+
+              The only currently defined mechanism is `m.per_member`.
         additionalProperties:
           description: Additional properties based on the encryption mechanism `type`.
         required:
