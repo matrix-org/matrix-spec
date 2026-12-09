@@ -267,13 +267,9 @@ events. For each member event, the target device ID is obtained by the following
    event.
 1. Look up the [`m.room_key`](#mroom_key) to-device message through which that session
    was received.
-1. If `sender_device_keys` exists in that message's decrypted [Olm plaintext](#definition-olmplaintext)
-   and has been [validated](#validation-of-incoming-decrypted-events), take the device
-   ID from the `device_id` property in `sender_device_keys`.
-1. If `sender_device_keys` does not exist, take the Curve25519 device identity key from
-   the `sender_key` property in the message's [`m.room.encrypted`](#mroomencrypted)
-   event body and look up the device ID associated with that key via
-   [`/keys/query`](#post_matrixclientv3keysquery).
+1. After [verifying the sending user](#verification-of-the-sending-user-for-incoming-events)
+   of the Olm [`m.room_key`](#mroom_key) message, use the `device_id` from the verified
+   device keys.
 
 Receiving clients MUST determine the sender's [`m.rtc.member`](#mrtcmember) event by
 matching its `member.id` with the value of `member_id` in the [`m.rtc.encryption_key`](#mrtcencryption_key)
@@ -282,12 +278,9 @@ checks:
 
 - The `sender` property in the to-device message's [Olm plaintext](#definition-olmplaintext)
   matches the `sender` of the [`m.rtc.member`](#mrtcmember) event.
-- The Curve25519 device identity key that was used to send the to-device message matches the
-  key that was used to send the [`m.rtc.member`](#mrtcmember) event. Similar to the steps given
-  above for obtaining the device ID, the key is acquired and validated using `sender_device_keys`
-  or, if it doesn't exist, by taking the value from the `sender_key` property in the
-  [`m.room.encrypted`](#mroomencrypted) event body and verifying it against
-  [`/keys/query`](#post_matrixclientv3keysquery).
+- The authenticated Curve25519 identity key of the device that sent the to-device message
+  matches that of the device that encrypted the [`m.rtc.member`](#mrtcmember) event, as
+  determined above.
 
 If any of these checks fails, the message MUST be discarded.
 
