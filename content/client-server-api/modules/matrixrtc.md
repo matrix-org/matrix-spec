@@ -261,15 +261,22 @@ The recipient devices MUST be determined from the [`m.rtc.member`](#mrtcmember) 
 that are considered to be joined to the slot, as per the rules [above](#matrixrtc-membership).
 Once the member events have been determined, the [`m.rtc.encryption_key`](#mrtcencryption_key)
 to-device messages MUST be sent to the devices that were used to encrypt these member
-events. For each member event, the target device ID is obtained by the following steps:
+events. In particular, given a member event, clients MUST determine the Curve25519 identity
+key of the device that created the Megolm session which encrypted that event. How this key
+is obtained depends on how the client received the Megolm session, for example:
 
-1. Identify the Megolm session that was used to encrypt the [`m.rtc.member`](#mrtcmember)
-   event.
-1. Look up the [`m.room_key`](#mroom_key) to-device message through which that session
-   was received.
-1. After [verifying the sending user](#verification-of-the-sending-user-for-incoming-events)
-   of the Olm [`m.room_key`](#mroom_key) message, use the `device_id` from the verified
-   device keys.
+- If the session was received via an [`m.room_key`](#mroom_key) to-device message,
+  the key is the Curve25519 key of the device established by
+  [verifying the sending user](#verification-of-the-sending-user-for-incoming-events)
+  of that Olm message.
+- If the session was restored from a [key backup](#server-side-key-backups), the key
+  is the `sender_key` of the [`BackedUpSessionData`](#definition-backedupsessiondata).
+- If the session was received via an [`m.forwarded_room_key`](#mforwarded_room_key)
+  to-device message, the key is the `sender_key` in that message's content.
+
+The target device is the device of the member event's `sender` whose Curve25519
+identity key, as per the device keys returned by [`/keys/query`](#post_matrixclientv3keysquery)
+or contained in a validated `sender_device_keys` object, matches the determined key.
 
 Receiving clients MUST determine the sender's [`m.rtc.member`](#mrtcmember) event by
 matching its `member.id` with the value of `member_id` in the [`m.rtc.encryption_key`](#mrtcencryption_key)
@@ -279,8 +286,8 @@ checks:
 - The `sender` property in the to-device message's [Olm plaintext](#definition-olmplaintext)
   matches the `sender` of the [`m.rtc.member`](#mrtcmember) event.
 - The authenticated Curve25519 identity key of the device that sent the to-device message
-  matches that of the device that encrypted the [`m.rtc.member`](#mrtcmember) event, as
-  determined above.
+  matches the key that was determined for the [`m.rtc.member`](#mrtcmember) event
+  following the rules above.
 
 If any of these checks fails, the message MUST be discarded.
 
