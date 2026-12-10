@@ -702,7 +702,7 @@ Servers MUST re-evaluate the soft failure of soft failed, unexpired
 [sticky events](#sticky-events) when the authorising state of the event
 changes, and relay the event to clients if it is no longer soft failed.
 
-Once accepted, an event cannot become soft-failed retrospectively.
+Once accepted, an event MUST NOT become soft-failed retrospectively.
 
 #### Retrieving event authorisation information
 
