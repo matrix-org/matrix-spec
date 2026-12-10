@@ -636,7 +636,19 @@ responses only if the requests include events referencing the soft
 failed events.
 {{% /boxes/note %}}
 
-Example
+{{% boxes/note %}}
+{{% added-in v="1.18" %}}
+Events can also be soft failed if they fail [Policy Server checks](#validating-policy-server-signatures).
+{{% /boxes/note %}}
+
+{{% added-in v="1.20" %}}
+Servers MUST re-evaluate the soft failure of soft failed, unexpired
+[sticky events](#sticky-events) when the authorising state of the event
+changes, and relay the event to clients if it is no longer soft failed.
+
+Once accepted, an event MUST NOT become soft-failed retrospectively.
+
+##### Example
 
 As an example consider the event graph:
 
@@ -691,18 +703,6 @@ then any new event `D'` will not reference `C`:
     B   C
     |
     D'
-
-{{% boxes/note %}}
-{{% added-in v="1.18" %}}
-Events can also be soft failed if they fail [Policy Server checks](#validating-policy-server-signatures).
-{{% /boxes/note %}}
-
-{{% added-in v="1.20" %}}
-Servers MUST re-evaluate the soft failure of soft failed, unexpired
-[sticky events](#sticky-events) when the authorising state of the event
-changes, and relay the event to clients if it is no longer soft failed.
-
-Once accepted, an event MUST NOT become soft-failed retrospectively.
 
 #### Retrieving event authorisation information
 
