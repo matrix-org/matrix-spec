@@ -456,11 +456,11 @@ specification](/rooms).
 ### Checks performed on receipt of a PDU
 
 Whenever a server receives an event from a remote server, the receiving
-server must ensure that the event:
+server MUST ensure that the event:
 
 1.  {{% changed-in v="1.16" %}} Is a valid event, otherwise it is dropped. For
-    an event to be valid, it must comply with the event format of that [room version](/rooms).
-    For some room versions, a `room_id` may also be required on the event in order
+    an event to be valid, it MUST comply with the event format of that [room version](/rooms).
+    For some room versions, a `room_id` MAY also be required on the event in order
     to determine the room version to check the event against. See the event format
     section of the [room version specifications](/rooms) for details on when it
     is required.
@@ -592,7 +592,7 @@ such events on to their clients, so that end users won't actually see
 the events.
 
 When this happens it is often fairly obvious to servers, as they can see
-that the new event doesn't actually pass auth based on the "current
+that the new event doesn't actually pass auth checks based on the "current
 state" (i.e. the resolved state across all forward extremities). While
 the event is technically valid, the server can choose to not notify
 clients about the new event.
@@ -601,14 +601,14 @@ This discourages servers from sending events that evade bans etc. in
 this way, as end users won't actually see the events.
 {{% /boxes/rationale %}}
 
-When the homeserver receives a new event over federation it should also
+When the homeserver receives a new event over federation it SHOULD also
 check whether the event passes auth checks based on the current state of
 the room (as well as based on the state at the event). If the event does
 not pass the auth checks based on the *current state* of the room (but
-does pass the auth checks based on the state at that event) it should be
+does pass the auth checks based on the state at that event) it MUST be
 "soft failed".
 
-When an event is "soft failed" it should not be relayed to the client
+When an event is "soft failed" it SHOULD NOT be relayed to the client
 nor be referenced by new events created by the homeserver (i.e. they
 should not be added to the server's list of forward extremities of the
 room). Soft failed events are otherwise handled as usual.
@@ -636,7 +636,19 @@ responses only if the requests include events referencing the soft
 failed events.
 {{% /boxes/note %}}
 
-Example
+{{% boxes/note %}}
+{{% added-in v="1.18" %}}
+Events can also be soft failed if they fail [Policy Server checks](#validating-policy-server-signatures).
+{{% /boxes/note %}}
+
+{{% added-in v="1.20" %}}
+Servers MUST re-evaluate the soft failure of soft failed, unexpired
+[sticky events](#sticky-events) when the authorising state of the event
+changes, and relay the event to clients if it is no longer soft failed.
+
+Once accepted, an event MUST NOT become soft-failed retrospectively.
+
+##### Example
 
 As an example consider the event graph:
 
@@ -691,18 +703,6 @@ then any new event `D'` will not reference `C`:
     B   C
     |
     D'
-
-{{% boxes/note %}}
-{{% added-in v="1.18" %}}
-Events can also be soft failed if they fail [Policy Server checks](#validating-policy-server-signatures).
-{{% /boxes/note %}}
-
-{{% added-in v="1.20" %}}
-Servers MUST re-evaluate the soft failure of soft failed, unexpired
-[sticky events](#sticky-events) when the authorising state of the event
-changes, and relay the event to clients if it is no longer soft failed.
-
-Once accepted, an event cannot become soft-failed retrospectively.
 
 #### Retrieving event authorisation information
 
