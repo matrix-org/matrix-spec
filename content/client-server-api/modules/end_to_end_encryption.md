@@ -1270,19 +1270,24 @@ The binary segment MUST be of the following form:
 - one byte indicating the QR code version (must be `0x02`)
 - one byte indicating the QR code verification mode.  Should be one of the
   following values:
-  - `0x00` verifying another user with cross-signing
-  - `0x01` self-verifying in which the current device does trust the master signing key
-  - `0x02` self-verifying in which the current device does not yet trust the
-    master signing key
+  - `0x00` verifying another user with cross-signing.
+  - `0x01` device verification in which the "showing" device trusts the master
+    signing key. (In other words, the "showing" device is already "verified",
+    and the QR code can be scanned by an "unverified" device to verify the
+    scanning device.)
+  - `0x02` device verification in which the "showing" device does not yet trust
+    the master signing key. (In other words, the "showing" device is not yet
+    verified, and the QR code can be scanned by a "verified" device to verify
+    the showing device.)
 - the event ID or `transaction_id` of the associated verification
   request event, encoded as:
   - two bytes in network byte order (big-endian) indicating the length in
     bytes of the ID as a UTF-8 string
   - the ID encoded as a UTF-8 string
-- the first key, as 32 bytes.  The key to use depends on the mode field:
+- the key that the "showing" device is vouching for, as 32 bytes. The key to use depends on the mode field:
   - if `0x00` or `0x01`, then the current user's own master signing public key
   - if `0x02`, then the current device's Ed25519 signing key
-- the second key, as 32 bytes.  The key to use depends on the mode field:
+- the key that the "showing device" needs to confirm, as 32 bytes.  The key to use depends on the mode field:
   - if `0x00`, then what the device thinks the other user's master
     public key is
   - if `0x01`, then what the device thinks the other device's Ed25519 signing
