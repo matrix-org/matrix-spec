@@ -220,7 +220,7 @@ paths:
         endpoint so that it is available to for a client to query.
       operationId: getEventByTimestamp
       security:
-        - accessToken: []
+        - signedRequest: []
       parameters:
         - in: path
           name: roomId
