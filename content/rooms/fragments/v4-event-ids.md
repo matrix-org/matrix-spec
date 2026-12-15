@@ -10,4 +10,5 @@ Event IDs are still prefixed with `$` and might result in looking like
 
 The lexicographical order for event IDs uses the order defined by US-ASCII,
 the character set used by URL-safe unpadded Base64.
+This matches the order in all previous room versions.
 For example: `-` < `0` < `9` < `A` < `Z` < `_` < `a` < `z`.
