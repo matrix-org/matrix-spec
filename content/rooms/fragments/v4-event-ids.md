@@ -7,3 +7,7 @@ Base64](/appendices/#url-safe-unpadded-base64).
 
 Event IDs are still prefixed with `$` and might result in looking like
 `$Rqnc-F-dvnEYJTyHq_iKxU2bZ1CI92-kuZq3a5lr5Zg`.
+
+The lexicographical ordering for event IDs uses the order defined by US-ASCII,
+the character set used by URL-safe unpadded Base64.
+For example: `-` < `0` < `9` < `A` < `Z` < `_` < `a` < `z`.
