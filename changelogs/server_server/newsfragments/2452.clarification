@@ -1,0 +1,1 @@
+`PUT /_matrix/federation/v1/3pid/onbind` is actually a `POST` endpoint.

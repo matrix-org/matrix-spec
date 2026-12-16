@@ -1,1 +1,1 @@
-Providing access tokens via query string parameters is no longer supported.
+Providing access tokens via query string parameters is no longer supported, as per [MSC4127](https://github.com/matrix-org/matrix-spec-proposals/pull/4127).

@@ -3114,6 +3114,68 @@ An example of the capability API's response for this capability is:
 }
 ```
 
+### `m.preview_url` capability
+
+{{% added-in v="1.20" %}}
+
+This capability has a single flag, `enabled`, which indicates whether the user can
+request URL previews using
+[`GET /_matrix/client/v1/media/preview_url`](#get_matrixclientv1mediapreview_url).
+
+Server administrators may disable URL previews, for example to comply with an
+organisation's policy or to conserve bandwidth. When `enabled` is `false`, the server
+SHOULD reject requests to the endpoint with a 403 HTTP status code and the `M_FORBIDDEN`
+error code.
+
+Clients MAY use this capability to avoid requesting URL previews that would fail, and to
+show the user that URL previews are unavailable.
+
+When the capability is not present, clients SHOULD assume that URL previews are
+available for backwards-compatibility.
+
+An example of the capability API's response for this capability is:
+
+```json
+{
+  "capabilities": {
+    "m.preview_url": {
+      "enabled": false
+    }
+  }
+}
+```
+
+### `m.delayed_events` capability
+
+{{% added-in v="1.20" %}}
+
+This capability advertises the limits that the homeserver imposes on
+[delayed events](#delayed-events). It has two REQUIRED properties:
+
+- `max_delay_ms`: the maximum delay in milliseconds that is allowed for a delayed
+  event.
+- `max_scheduled`: the maximum number of delayed events that a user may have
+  scheduled at once.
+
+A homeserver MAY indicate that it does not support delayed events by setting either
+property to `0`.
+
+When the capability is not listed, clients MUST treat delayed events as disabled
+on the homeserver.
+
+An example of the capability API's response for this capability is:
+
+```json
+{
+  "capabilities": {
+    "m.delayed_events": {
+      "max_delay_ms": 86400000,
+      "max_scheduled": 10
+    }
+  }
+}
+```
+
 ## Filtering
 
 Filters can be created on the server and can be passed as a parameter to
@@ -4166,9 +4228,10 @@ target member's state, by making a request to
 }
 ```
 
-A user must be explicitly unbanned with a request to
-[`/rooms/<room_id>/unban`](/client-server-api/#post_matrixclientv3roomsroomidunban) before they can re-join the room or be
-re-invited.
+A user must be explicitly unbanned before they can re-join the room or be re-invited,
+either with a request to
+[`/rooms/<room_id>/unban`](/client-server-api/#post_matrixclientv3roomsroomidunban) 
+or by setting the membership state directly.
 
 {{% http-api spec="client-server" api="banning" %}}
 
@@ -4306,6 +4369,7 @@ that profile.
 | [User and Room Mentions](#user-and-room-mentions)          | Required  | Required | Required | Optional | Optional |
 | [Voice over IP](#voice-over-ip)                            | Required  | Required | Required | Optional | Optional |
 | [Client Config](#client-config)                            | Optional  | Optional | Optional | Optional | Optional |
+| [Delayed Events](#delayed-events)                          | Optional  | Optional | Optional | Optional | Optional |
 | [Device Management](#device-management)                    | Optional  | Optional | Optional | Optional | Optional |
 | [End-to-End Encryption](#end-to-end-encryption)            | Optional  | Optional | Optional | Optional | Optional |
 | [Event Annotations and reactions](#event-annotations-and-reactions) | Optional  | Optional | Optional | Optional | Optional |
@@ -4317,6 +4381,7 @@ that profile.
 | [Moderation Policy Lists](#moderation-policy-lists)        | Optional  | Optional | Optional | Optional | Optional |
 | [Policy Servers](#policy-servers)                          | Optional  | Optional | Optional | Optional | Optional |
 | [OpenID](#openid)                                          | Optional  | Optional | Optional | Optional | Optional |
+| [Real-Time Communication (MatrixRTC)](#matrixrtc)          | Optional  | Optional | Optional | Optional | Optional |
 | [Recently used emoji](#recently-used-emoji)                | Optional  | Optional | Optional | Optional | Optional |
 | [Reference Relations](#reference-relations)                | Optional  | Optional | Optional | Optional | Optional |
 | [Reporting Content](#reporting-content)                    | Optional  | Optional | Optional | Optional | Optional |
@@ -4332,6 +4397,7 @@ that profile.
 | [Server Side Search](#server-side-search)                  | Optional  | Optional | Optional | Optional | Optional |
 | [Spaces](#spaces)                                          | Optional  | Optional | Optional | Optional | Optional |
 | [Sticker Messages](#sticker-messages)                      | Optional  | Optional | Optional | Optional | Optional |
+| [Sticky Events](#sticky-events)                            | Optional  | Optional | Optional | Optional | Optional |
 | [Third-party Networks](#third-party-networks)              | Optional  | Optional | Optional | Optional | Optional |
 | [Threading](#threading)                                    | Optional  | Optional | Optional | Optional | Optional |
 | [Invite permission](#invite-permission)                    | Optional  | Optional | Optional | Optional | Optional |
@@ -4410,6 +4476,7 @@ systems.
 {{% cs-module name="Direct Messaging" filename="dm" %}}
 {{% cs-module name="Ignoring Users" filename="ignore_users" %}}
 {{% cs-module name="Invite permission" filename="invite_permission" %}}
+{{% cs-module name="Media preview config" filename="media_preview_config" %}}
 {{% cs-module name="Sticker Messages" filename="stickers" %}}
 {{% cs-module name="Reporting Content" filename="report_content" %}}
 {{% cs-module name="Third-party Networks" filename="third_party_networks" %}}
@@ -4428,3 +4495,6 @@ systems.
 {{% cs-module name="Threading" filename="threading" %}}
 {{% cs-module name="Reference relations" filename="reference_relations" %}}
 {{% cs-module name="Mutual Rooms" filename="mutual_rooms" %}}
+{{% cs-module name="Delayed Events" filename="delayed_events" %}}
+{{% cs-module name="Sticky Events" filename="sticky_events" %}}
+{{% cs-module name="Real-Time Communication (MatrixRTC)" filename="matrixrtc" %}}
