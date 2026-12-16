@@ -1271,28 +1271,31 @@ The binary segment MUST be of the following form:
 - one byte indicating the QR code verification mode.  Should be one of the
   following values:
   - `0x00` verifying another user with cross-signing.
-  - `0x01` device verification in which the "showing" device trusts the master
-    signing key. (In other words, the "showing" device is already "verified",
-    and the QR code can be scanned by an "unverified" device to verify the
-    scanning device.)
-  - `0x02` device verification in which the "showing" device does not yet trust
-    the master signing key. (In other words, the "showing" device is not yet
-    verified, and the QR code can be scanned by a "verified" device to verify
-    the showing device.)
+
+  - `0x01` verifying another device belonging to the same user, in which the
+    "generating" device knows the private master signing key. (In other words,
+    the "generating" device is already "verified", and the QR code can be
+    scanned by an "unverified" device to verify the scanning device.)
+
+  - `0x02` verifying another device belonging to the same user, in which the
+    "generating" device does not yet know the master signing key. (In other
+    words, the "generating" device is not yet fully verified, and the QR code
+    can be scanned by a "verified" device to verify the generating device.)
+
 - the event ID or `transaction_id` of the associated verification
   request event, encoded as:
   - two bytes in network byte order (big-endian) indicating the length in
     bytes of the ID as a UTF-8 string
   - the ID encoded as a UTF-8 string
-- the key that the "showing" device is vouching for, as 32 bytes. The key to use depends on the mode field:
-  - if `0x00` or `0x01`, then the current user's own master signing public key
-  - if `0x02`, then the current device's Ed25519 signing key
-- the key that the "showing device" needs to confirm, as 32 bytes.  The key to use depends on the mode field:
-  - if `0x00`, then what the device thinks the other user's master
+- the key that the "generating" device is vouching for, as 32 bytes. The key to use depends on the mode field:
+  - if `0x00` or `0x01`: the current user's own master signing public key
+  - if `0x02`: the current device's Ed25519 signing key
+- the key that the "generating" device needs to confirm, as 32 bytes. The key to use depends on the mode field:
+  - if `0x00`: what the generating device thinks the other user's master
     public key is
-  - if `0x01`, then what the device thinks the other device's Ed25519 signing
+  - if `0x01`: what the generating device thinks the other device's Ed25519 signing
     public key is
-  - if `0x02`, then what the device thinks the user's master signing public key
+  - if `0x02`: what the generating device thinks the user's master signing public key
     is
 - a random shared secret, as a sequence of bytes.  It is suggested to use a secret
   that is about 8 bytes long.  Note: as we do not share the length of the
