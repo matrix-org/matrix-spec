@@ -140,7 +140,7 @@ Changes which span multiple PRs should use the same news fragment contents. For
 example, ``Fix various typos throughout the specification.`` is the preferred text
 for typo fixes.
 
-Please feel free to credit yourself in your news fragment with "Contibuted by @your_github_username."
+Please feel free to credit yourself in your news fragment with "Contributed by @your_github_username."
 suffixed to the end.
 
 Sign off
