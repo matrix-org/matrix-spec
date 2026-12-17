@@ -49,7 +49,21 @@ which is highlighted in the later blog post.
 First, can we even release the spec? This stage is mostly preparation work needed
 to ensure a consistent and reliable specification.
 
-1. Ensure `main` is committed with all the spec changes you expect to be there.
+1. Ensure `main` is committed with all the spec changes you expect to be there. This
+   should include the SAS emoji translations from Weblate.
+
+### Updating SAS emoji translations
+
+1. Log in to <https://translate.element.io/>.
+2. Go to [matrix-spec/matrix-doc Repository Maintenance](https://translate.element.io/projects/matrix-doc/#repository).
+3. Click 'Push'.
+4. Wait for a PR to be opened, then check it out locally.
+5. Activate your Python virtual environment and `python ./scripts/i18n.py`
+6. Commit and push the result. This is also when you should add a changelog entry to appease the CI.
+7. Approve the PR and merge it.
+8. From the Weblate Repository Maintenance page (see step 2), click 'Update'.
+
+If anything goes wrong or breaks, you'll probably have to rescue the git repo manually.
 
 ## The release
 
