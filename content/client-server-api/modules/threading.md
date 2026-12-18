@@ -84,7 +84,10 @@ is not ideal for heavily threaded rooms, but allows for users to have context as
 being discussed with respect to other messages in the room.
 
 This representation is achieved by merging the two relationships and setting a new `is_falling_back`
-flag to `true`.
+flag to `true`. If rich reply metadata is present but this field is absent, the
+event is a [reply within a thread](#replies-within-threads) instead.
+Clients SHOULD NOT include this field when not adding a rich reply and receiving
+clients SHOULD ignore it in this case.
 
 ```json
 // within an event's content...
