@@ -131,7 +131,7 @@ paths:
           content:
             application/json:
               schema:
-                oneOf:
+                anyOf:
                   - type: object
                   - $ref: "../../event-schemas/schema/core-event-schema/state_event.yaml"
               examples:
