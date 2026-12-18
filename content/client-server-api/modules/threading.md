@@ -79,7 +79,8 @@ might not be aware of threads (due to age or scope) might not be able to helpful
 the conversation history to its users.
 
 To work around this, events sent by clients which understand threads SHOULD include [rich reply](#rich-replies)
-metadata to attempt to form a reply chain representation of the conversation. This representation
+metadata to attempt to form a reply chain representation of the conversation,
+i.e. SHOULD point to the most recent known message in the thread. This representation
 is not ideal for heavily threaded rooms, but allows for users to have context as to what is
 being discussed with respect to other messages in the room.
 
