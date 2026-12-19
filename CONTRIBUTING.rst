@@ -76,23 +76,31 @@ All changes to the contents of this repository require a changelog entry. Adding
 be done after you've opened your pull request, so be sure to do that first.
 
 The changelog is managed by `Towncrier <https://github.com/twisted/towncrier>`_ in the
-form of "news fragments". Depending on which API you changed, an entry should be added to
-each relevant API's ``newsfragments`` directory. A directory exists for each API under
-``changelogs/``. For instance, news fragments for the client-server API are stored
-under ``changelogs/client_server/newsfragments``. Any changes to the repository that do
-not affect the spec content itself, such as changes to the build script, formatting, CSS,
-etc. should be documented under ``changelogs/internal/newsfragments``.
+form of "news fragments". A news fragment should be added to the relevant areas of the
+spec you changed. A directory for each area exists under ``changelogs/``. Any changes
+which don't affect the spec content itself, such as the build script, formatting, CSS,
+etc. should be documented under the ``internal`` area. Refer to later in this section
+for more examples.
 
 To create a changelog entry, create a file named in the format ``prNumber.type`` in
-the ``newsfragments`` directory. If a single PR needs several entries of the same
+the ``newsfragments`` directory within the relevant area. If a single PR needs several entries of the same
 ``type`` in one directory, append a numeric counter, e.g. ``prNumber.type.1`` and
 ``prNumber.type.2``. The ``type`` can be one of the following:
 
-* ``new`` - Used when adding new endpoints. Please have the file contents be the
-  method and route being added, surrounded in markdown code tags. For example: \`POST
-  /accounts/whoami\`.
+* ``new`` - Used when adding new endpoints. Please match the following example
+  format, being sure to use the full ``/_matrix/...`` path and method:
 
-* ``feature`` - Used when adding backwards-compatible changes to the API.
+  .. code-block::
+
+    Add `GET /_matrix/client/v3/account/whoami` as per [MSC1063](https://github.com/matrix-org/matrix-spec-proposals/pull/1063).
+
+* ``feature`` - Used when adding backwards-compatible changes to the API. Reference
+  the MSC which introduced the changes by suffixing the news fragment with "as per"
+  and a link:
+
+  .. code-block::
+
+    Add the `m.preview_url` capability, as per [MSC4452](https://github.com/matrix-org/matrix-spec-proposals/pull/4452).
 
 * ``clarification`` - Used when an area of the spec is being improved upon and does
   not change or introduce any functionality.
@@ -102,10 +110,38 @@ the ``newsfragments`` directory. If a single PR needs several entries of the sam
 * ``deprecation`` - Used when deprecating something.
 
 * ``removal`` - Used when removing something that was unused or previously deprecated.
+  Note that some cases might prefer to use ``breaking`` to draw more attention to them,
+  such as removing previously-deprecated query string support for access tokens.
 
-All news fragments must have a brief summary explaining the change in the
-contents of the file. The summary must end in a full stop to be in line with
-the style guide and formatting must be done using Markdown.
+All news fragments must be a brief one sentence summary explaining the changes
+introduced in the PR. The sentence must end in a full stop, and can use Markdown
+for any formatting.
+
+The intended audience of the spec is primarily authors of implementations in direct
+contact with the protocol (SDK maintainers, server implementation authors, etc.).
+News fragments should be descriptive for that audience's understanding. ``internal``
+news fragments should primarily be written for this repo's maintainers and contributors
+to read.
+
+When referring to an endpoint in the spec, use the HTTP method and full path of
+that endpoint in a single inline code block. For example:
+
+.. code-block::
+
+  `PUT /_matrix/federation/v1/3pid/onbind` is actually a `POST` endpoint.
+
+instead of
+
+.. code-block::
+
+  Fix `/onbind` from `PUT` to `POST`.
+
+Changes which span multiple PRs should use the same news fragment contents. For
+example, ``Fix various typos throughout the specification.`` is the preferred text
+for typo fixes.
+
+Please feel free to credit yourself in your news fragment with "Contributed by @your_github_username."
+suffixed to the end.
 
 Sign off
 --------
