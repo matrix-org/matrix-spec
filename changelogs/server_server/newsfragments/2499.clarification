@@ -1,0 +1,1 @@
+Fix the security scheme of `GET /_matrix/federation/v1/timestamp_to_event/{roomId}` to `X-Matrix` request signing.
