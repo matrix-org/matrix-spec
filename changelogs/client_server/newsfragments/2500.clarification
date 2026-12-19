@@ -1,0 +1,1 @@
+Fix the schema of the `GET /_matrix/client/v3/rooms/{roomId}/state/{eventType}/{stateKey}` response: a state event also matches the bare object branch, so `oneOf` rejected every `?format=event` response.
