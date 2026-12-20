@@ -208,6 +208,11 @@ See the [Server Notices](#server-notices) module for more information.
 `M_CAPTCHA_NEEDED`
 : A Captcha is required to complete the request.
 
+`M_CONCURRENT_WRITE`
+: {{% added-in v="1.20" %}} The write could not be completed because the
+resource has been modified since the client last read it. See the [Rendezvous
+Sessions](#rendezvous-sessions-sending-payloads) module for more information.
+
 `M_EXCLUSIVE`
 : The resource being requested is reserved by an application service, or
 the application service making the request has not created the resource.
