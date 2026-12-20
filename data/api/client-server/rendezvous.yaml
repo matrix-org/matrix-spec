@@ -18,7 +18,7 @@ info:
 paths:
   /rendezvous:
     get:
-      x-addedInMatrixVersion: "1.20"
+      x-addedInMatrixVersion: "1.21"
       summary: Discover whether the rendezvous API is available.
       description: |-
         Determines whether the rendezvous API is available to the requester.
@@ -64,7 +64,7 @@ paths:
       tags:
         - Rendezvous sessions
     post:
-      x-addedInMatrixVersion: "1.20"
+      x-addedInMatrixVersion: "1.21"
       summary: Create a rendezvous session and send the initial payload.
       description: |-
         Creates a new rendezvous session, populated with the supplied initial
@@ -178,7 +178,7 @@ paths:
         - Rendezvous sessions
   "/rendezvous/{rendezvousId}":
     get:
-      x-addedInMatrixVersion: "1.20"
+      x-addedInMatrixVersion: "1.21"
       summary: Receive the payload from a rendezvous session.
       description: |-
         Retrieves the current payload of a rendezvous session, along with the
@@ -250,7 +250,7 @@ paths:
       tags:
         - Rendezvous sessions
     delete:
-      x-addedInMatrixVersion: "1.20"
+      x-addedInMatrixVersion: "1.21"
       summary: Cancel a rendezvous session.
       description: |-
         Cancels a rendezvous session, discarding its payload.
@@ -279,7 +279,7 @@ paths:
         - Rendezvous sessions
   "/rendezvous/{rendezvousId}/{txnId}":
     put:
-      x-addedInMatrixVersion: "1.20"
+      x-addedInMatrixVersion: "1.21"
       summary: Send a payload to an existing rendezvous session.
       description: |-
         Replaces the payload of a rendezvous session with a new one.

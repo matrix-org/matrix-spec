@@ -1257,7 +1257,7 @@ The process between Alice and Bob verifying each other would be:
 
 ###### QR code format
 
-{{% changed-in v="1.20" %}} The parts of this format that are not specific to
+{{% changed-in v="1.21" %}} The parts of this format that are not specific to
 device verification are now defined in the Appendices, so that they can be
 shared with QR codes that serve other purposes. The byte that was previously
 described as the "QR code version" is now the "QR code type". The binary data

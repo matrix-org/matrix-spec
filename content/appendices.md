@@ -1078,11 +1078,11 @@ The following QR code types are specified:
 |----------------|--------------------------------------------------------------------------------|---------------------------------------------------------------------------|
 | `0x00`, `0x01` | Reserved.                                                                      |                                                                           |
 | `0x02`         | Device verification.                                                           | [Client-Server API](/client-server-api/#qr-code-format)                   |
-| `0x03`         | {{% added-in v="1.20" %}} Logging in a new device with the help of an existing device. | [QR codes for logging in a new device](#qr-codes-for-logging-in-a-new-device) |
+| `0x03`         | {{% added-in v="1.21" %}} Logging in a new device with the help of an existing device. | [QR codes for logging in a new device](#qr-codes-for-logging-in-a-new-device) |
 
 ### QR codes for logging in a new device
 
-{{% added-in v="1.20" %}}
+{{% added-in v="1.21" %}}
 
 A QR code of type `0x03` is used to log in a new device with the help of an
 existing device which is already logged in to the user's account. Either of the

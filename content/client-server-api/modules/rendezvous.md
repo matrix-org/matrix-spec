@@ -1,7 +1,7 @@
 
 ### Rendezvous Sessions
 
-{{% added-in v="1.20" %}}
+{{% added-in v="1.21" %}}
 
 This module allows two devices to establish an ephemeral, bi-directional
 communication session via a homeserver, over which they can exchange small

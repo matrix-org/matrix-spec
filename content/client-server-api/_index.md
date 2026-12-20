@@ -209,7 +209,7 @@ See the [Server Notices](#server-notices) module for more information.
 : A Captcha is required to complete the request.
 
 `M_CONCURRENT_WRITE`
-: {{% added-in v="1.20" %}} The write could not be completed because the
+: {{% added-in v="1.21" %}} The write could not be completed because the
 resource has been modified since the client last read it. See the [Rendezvous
 Sessions](#rendezvous-sessions-sending-payloads) module for more information.
 
