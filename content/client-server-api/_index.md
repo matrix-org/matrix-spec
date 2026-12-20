@@ -4233,9 +4233,10 @@ target member's state, by making a request to
 }
 ```
 
-A user must be explicitly unbanned with a request to
-[`/rooms/<room_id>/unban`](/client-server-api/#post_matrixclientv3roomsroomidunban) before they can re-join the room or be
-re-invited.
+A user must be explicitly unbanned before they can re-join the room or be re-invited,
+either with a request to
+[`/rooms/<room_id>/unban`](/client-server-api/#post_matrixclientv3roomsroomidunban) 
+or by setting the membership state directly.
 
 {{% http-api spec="client-server" api="banning" %}}
 
@@ -4385,6 +4386,7 @@ that profile.
 | [Moderation Policy Lists](#moderation-policy-lists)        | Optional  | Optional | Optional | Optional | Optional |
 | [Policy Servers](#policy-servers)                          | Optional  | Optional | Optional | Optional | Optional |
 | [OpenID](#openid)                                          | Optional  | Optional | Optional | Optional | Optional |
+| [Real-Time Communication (MatrixRTC)](#matrixrtc)          | Optional  | Optional | Optional | Optional | Optional |
 | [Recently used emoji](#recently-used-emoji)                | Optional  | Optional | Optional | Optional | Optional |
 | [Reference Relations](#reference-relations)                | Optional  | Optional | Optional | Optional | Optional |
 | [Reporting Content](#reporting-content)                    | Optional  | Optional | Optional | Optional | Optional |
@@ -4501,4 +4503,5 @@ systems.
 {{% cs-module name="Mutual Rooms" filename="mutual_rooms" %}}
 {{% cs-module name="Delayed Events" filename="delayed_events" %}}
 {{% cs-module name="Sticky Events" filename="sticky_events" %}}
+{{% cs-module name="Real-Time Communication (MatrixRTC)" filename="matrixrtc" %}}
 {{% cs-module name="Rendezvous Sessions" filename="rendezvous" %}}

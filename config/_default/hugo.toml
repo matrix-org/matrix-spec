@@ -76,8 +76,8 @@ status = "unstable"
 current_version_url = "https://spec.matrix.org/latest"
 # The following is used when status = "stable", and is displayed in various UI elements on a released version
 # of the spec.
-# major = "1"
-# minor = "19"
+#major = "1"
+#minor = "20"
 
 [[params.versions]]
 # We must include this parameter to enable docsy's version picker in the navbar. The picker
