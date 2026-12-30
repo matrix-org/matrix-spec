@@ -208,6 +208,11 @@ See the [Server Notices](#server-notices) module for more information.
 `M_CAPTCHA_NEEDED`
 : A Captcha is required to complete the request.
 
+`M_CONCURRENT_WRITE`
+: {{% added-in v="1.21" %}} The write could not be completed because the
+resource has been modified since the client last read it. See the [Rendezvous
+Sessions](#rendezvous-sessions-sending-payloads) module for more information.
+
 `M_EXCLUSIVE`
 : The resource being requested is reserved by an application service, or
 the application service making the request has not created the resource.
@@ -4402,6 +4407,7 @@ that profile.
 | [Threading](#threading)                                    | Optional  | Optional | Optional | Optional | Optional |
 | [Invite permission](#invite-permission)                    | Optional  | Optional | Optional | Optional | Optional |
 | [Mutual Rooms](#mutual-rooms)                              | Optional  | Optional | Optional | Optional | Optional |
+| [Rendezvous Sessions](#rendezvous-sessions)                | Optional  | Optional | Optional | Optional | Optional |
 
 *Please see each module for more details on what clients need to
 implement.*
@@ -4498,3 +4504,4 @@ systems.
 {{% cs-module name="Delayed Events" filename="delayed_events" %}}
 {{% cs-module name="Sticky Events" filename="sticky_events" %}}
 {{% cs-module name="Real-Time Communication (MatrixRTC)" filename="matrixrtc" %}}
+{{% cs-module name="Rendezvous Sessions" filename="rendezvous" %}}
