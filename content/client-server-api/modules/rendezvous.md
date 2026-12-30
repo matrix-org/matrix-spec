@@ -828,6 +828,12 @@ operation:
 Every call to `Seal()` and `Open()` uses the
 [additional authenticated data](#secure-channel-aad) described above.
 
+<!-- TODO: Define what `SecureSend` takes and `SecureReceive` returns, and how
+a payload is encoded in the rendezvous session once the secure channel has been
+established. MSC4388 does not say. This is clarified by MSC4108
+(https://github.com/matrix-org/matrix-spec-proposals/pull/4108), and should be
+added here once that MSC has been accepted. -->
+
 ##### Security considerations {id="secure-channel-security-considerations"}
 
 The following considers an attacker who:
