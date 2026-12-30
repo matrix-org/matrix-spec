@@ -1092,6 +1092,10 @@ in order to locate a rendezvous session which was created by the displaying
 device, and to establish a secure channel with the displaying device over that
 rendezvous session.
 
+The QR code type also identifies the protocol that is used for the secure
+channel, including its cryptographic algorithms. These are not negotiated
+between the two devices.
+
 The data that follows the QR code type MUST be of the following form:
 
 - one byte indicating the intent of the device displaying the QR code, which is
@@ -1148,8 +1152,9 @@ logged in, then the intent would be `0x01` and the remainder of the data would
 have the same form.
 
 {{% boxes/note %}}
-There is no version field within this format. If an incompatible revision of it
-is needed in future, a new QR code type can be allocated to distinguish the two.
+There is no version field within this format, and the secure channel protocol
+is not negotiated. If an incompatible revision of either is needed in future, a
+new QR code type can be allocated to distinguish the two.
 {{% /boxes/note %}}
 
 ## 3PID Types
