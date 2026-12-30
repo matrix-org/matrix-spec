@@ -1089,8 +1089,9 @@ existing device which is already logged in to the user's account. Either of the
 two devices can display the QR code, depending on which of them is able to scan
 it. The QR code provides the scanning device with the information that it needs
 in order to locate a rendezvous session which was created by the displaying
-device, and to establish a secure channel with the displaying device over that
-rendezvous session.
+device, and to establish a
+[secure channel](/client-server-api/#rendezvous-sessions-secure-channel) with
+the displaying device over that rendezvous session.
 
 The QR code type also identifies the protocol that is used for the secure
 channel, including its cryptographic algorithms. These are not negotiated
@@ -1104,7 +1105,9 @@ The data that follows the QR code type MUST be of the following form:
   - `0x01` an existing device wishing to facilitate the login of a new device
     and self-verify that other device
 - the ephemeral Curve25519 public key of the device displaying the QR code that
-  will be used to establish the secure channel, as 32 bytes
+  will be used to
+  [establish the secure channel](/client-server-api/#secure-channel-establishment),
+  as 32 bytes
 - the ID of the rendezvous session, encoded as:
   - one byte indicating the length in bytes of the ID as a UTF-8 string
   - the ID encoded as a UTF-8 string
