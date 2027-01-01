@@ -4007,7 +4007,7 @@ level required to send `m.room.tombstone` events.
 
 ### Room membership
 
-Users need to be a member of a room in order to send and receive events
+Users MUST be a member of a room in order to send and receive events
 in that room. There are several states in which a user may be, in
 relation to a room:
 
@@ -4034,7 +4034,7 @@ room to send events in the room:
 Some rooms require that users be invited to it before they can join;
 others allow anyone to join. Whether a given room is an "invite-only"
 room is determined by the room state event [`m.room.join_rules`](#mroomjoin_rules).
-It can have one of the following values:
+It has one of the following values:
 
 `public`
 : This room is free for anyone to join without an invite.
@@ -4051,13 +4051,13 @@ in room versions [which support knocking](/rooms/#feature-matrix).
 : {{% added-in v="1.2" %}} This room can be joined if you were invited or if you are a member of another
 room listed in the join rules. If the server cannot verify membership for any
 of the listed rooms then you can only join with an invite. Note that this rule
-is only expected to work in room versions [which support it](/rooms/#feature-matrix).
+is only available in room versions [which support it](/rooms/#feature-matrix).
 
 `knock_restricted`
 : {{% added-in v="1.3" %}} This room can be joined as though it was `restricted` *or* `knock`. If you
 interact with the room using knocking, the `knock` rule takes effect whereas
 trying to join the room without an invite applies the `restricted` join rule.
-Note that this rule is only expected to work in room versions
+Note that this rule is only available in room versions
 [which support it](/rooms/#feature-matrix).
 
 The allowable state transitions of membership are:
@@ -4077,11 +4077,13 @@ The allowable state transitions of membership are:
 {{% added-in v="1.1" %}}
 {{% changed-in v="1.3" %}}
 
+Knocking is only available in [supporting room versions](/rooms/#feature-matrix).
+
 {{% boxes/note %}}
 As of `v1.3`, it is possible to knock on a [restricted room](#restricted-rooms)
-if the room supports and is using the `knock_restricted` join rule.
+if the room is using the `knock_restricted` join rule.
 
-Note that `knock_restricted` is only expected to work in room versions
+Note that `knock_restricted` is only available in room versions
 [which support it](/rooms/#feature-matrix).
 {{% /boxes/note %}}
 
@@ -4101,20 +4103,20 @@ set membership to `leave`) the knock. Knocks can be retracted by calling
 Users who are currently in the room, already invited, or banned cannot
 knock on the room.
 
-To accept another user's knock, the user must have permission to invite
-users to the room. To reject another user's knock, the user must have
+To accept another user's knock, the user MUST have permission to invite
+users to the room. To reject another user's knock, the user MUST have
 permission to either kick or ban users (whichever is being performed).
 Note that setting another user's membership to `leave` is kicking them.
 
-The knocking homeserver should assume that an invite to the room means
+The knocking homeserver SHOULD assume that an invite to the room means
 that the knock was accepted, even if the invite is not explicitly related
 to the knock.
 
-Homeservers are permitted to automatically accept invites as a result of
+Homeservers MAY automatically accept invites as a result of
 knocks as they should be aware of the user's intent to join the room. If
 the homeserver is not auto-accepting invites (or there was an unrecoverable
-problem with accepting it), the invite is expected to be passed down normally
-to the client to handle. Clients can expect to see the join event if the
+problem with accepting it), the invite SHOULD be passed down normally
+to the client to handle. Clients MUST see the join event if the
 server chose to auto-accept.
 
 {{% http-api spec="client-server" api="knocking" %}}

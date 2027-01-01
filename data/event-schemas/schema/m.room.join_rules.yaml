@@ -4,7 +4,7 @@ $schema: https://json-schema.org/draft/2020-12/schema
 allOf:
   - $ref: core-event-schema/state_event.yaml
 description: |
-  A room may have one of the following designations:
+  A room has one of the following designations:
   * `public` - anyone can join the room without any prior action.
   * `invite` - a user must first receive an invite from someone already in the room
     in order to join.
@@ -23,7 +23,10 @@ properties:
   content:
     properties:
       join_rule:
-        description: The type of rules used for users wishing to join this room.
+        description: |-
+          The type of rules used for users wishing to join this room.
+          Depending on the room version, only a subset of these values might be
+          permitted.
         enum:
           - public
           - knock
