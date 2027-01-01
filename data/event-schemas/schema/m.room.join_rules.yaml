@@ -23,7 +23,10 @@ properties:
   content:
     properties:
       join_rule:
-        description: The type of rules used for users wishing to join this room.
+        description: |-
+          The type of rules used for users wishing to join this room.
+          Depending on the room version, only a subset of these values might be
+          permitted.
         enum:
           - public
           - knock
